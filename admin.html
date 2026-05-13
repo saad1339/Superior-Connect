@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — Superior Connect</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="app-page">
+
+  <div class="bg-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fas fa-network-wired"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">Superior</span>
+        <span class="brand-sub">Admin</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">
+        <i class="fas fa-home"></i><span>Dashboard</span>
+      </a>
+      <a href="admin.html" class="sidebar-link active">
+        <i class="fas fa-shield-halved"></i><span>Admin Panel</span>
+      </a>
+      <a href="#pendingSection" class="sidebar-link">
+        <i class="fas fa-clock"></i><span>Pending Users</span>
+        <span class="sidebar-badge" id="pendingBadge">0</span>
+      </a>
+      <a href="#allUsersSection" class="sidebar-link">
+        <i class="fas fa-users"></i><span>All Members</span>
+      </a>
+      <div class="sidebar-divider"></div>
+      <a href="#" class="sidebar-link logout-link" id="logoutBtn">
+        <i class="fas fa-right-from-bracket"></i><span>Logout</span>
+      </a>
+    </nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="su-avatar admin-avatar" id="suAvatar">A</div>
+      <div class="su-info">
+        <span class="su-name">Administrator</span>
+        <span class="su-role">Admin</span>
+      </div>
+    </div>
+  </aside>
+
+  <header class="app-topbar">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    <span class="topbar-title">Admin Panel</span>
+    <div class="topbar-user" id="topbarUser"></div>
+  </header>
+
+  <main class="app-main">
+    <!-- Admin Stats -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Admin Control Center</h1>
+        <p class="page-subtitle">Manage all Superior Connect members</p>
+      </div>
+      <div class="admin-badge glass-card">
+        <i class="fas fa-user-shield"></i>
+        <span>Administrator</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card glass-card">
+        <div class="stat-card-icon icon-blue"><i class="fas fa-users"></i></div>
+        <div class="stat-card-info">
+          <span class="stat-card-num" id="adminStatTotal">0</span>
+          <span class="stat-card-label">Total Registered</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-card-icon icon-green"><i class="fas fa-user-check"></i></div>
+        <div class="stat-card-info">
+          <span class="stat-card-num" id="adminStatVerified">0</span>
+          <span class="stat-card-label">Verified Members</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-card-icon icon-orange"><i class="fas fa-user-clock"></i></div>
+        <div class="stat-card-info">
+          <span class="stat-card-num" id="adminStatPending">0</span>
+          <span class="stat-card-label">Pending Approval</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-card-icon icon-red"><i class="fas fa-user-xmark"></i></div>
+        <div class="stat-card-info">
+          <span class="stat-card-num" id="adminStatRejected">0</span>
+          <span class="stat-card-label">Rejected</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Approvals -->
+    <div class="dashboard-section" id="pendingSection">
+      <div class="section-row-header">
+        <h2 class="section-row-title">
+          <i class="fas fa-clock" style="color:var(--orange)"></i>
+          Pending Approvals
+          <span class="count-pill" id="pendingCount">0</span>
+        </h2>
+      </div>
+      <div class="admin-table-wrapper glass-card">
+        <div class="admin-table-controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="pendingSearch" placeholder="Search pending users..."/>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="pendingTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>University ID</th>
+                <th>Department</th>
+                <th>Category</th>
+                <th>Role</th>
+                <th>Contact</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="pendingTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+          <div class="table-empty hidden" id="pendingEmpty">
+            <i class="fas fa-check-circle"></i>
+            <p>No pending approvals</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Members -->
+    <div class="dashboard-section" id="allUsersSection">
+      <div class="section-row-header">
+        <h2 class="section-row-title">
+          <i class="fas fa-users" style="color:var(--blue)"></i>
+          All Members
+          <span class="count-pill" id="allMembersCount">0</span>
+        </h2>
+      </div>
+      <div class="admin-table-wrapper glass-card">
+        <div class="admin-table-controls">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="allUsersSearch" placeholder="Search all members..."/>
+          </div>
+          <div class="filter-group">
+            <select id="allUsersFilter" class="filter-select">
+              <option value="">All Status</option>
+              <option value="verified">Verified</option>
+              <option value="pending">Pending</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <select id="allCatFilter" class="filter-select">
+              <option value="">All Categories</option>
+              <option value="Hospital">Hospital</option>
+              <option value="IT Companies">IT Companies</option>
+              <option value="Law & Courts">Law & Courts</option>
+              <option value="Police">Police</option>
+              <option value="Education">Education</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="allUsersTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>University ID</th>
+                <th>Category</th>
+                <th>Role</th>
+                <th>Workplace</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="allUsersTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+          <div class="table-empty hidden" id="allUsersEmpty">
+            <i class="fas fa-users-slash"></i>
+            <p>No members found</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="confirm-modal glass-card" id="confirmModal">
+      <div class="confirm-icon" id="confirmIcon"><i class="fas fa-question-circle"></i></div>
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmMsg">Are you sure?</p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button class="btn btn-primary" id="confirmOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

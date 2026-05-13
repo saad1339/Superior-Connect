@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Superior Connect</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="app-page">
+
+  <div class="bg-canvas">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><i class="fas fa-network-wired"></i></div>
+      <div class="brand-text">
+        <span class="brand-name">Superior</span>
+        <span class="brand-sub">Connect</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active">
+        <i class="fas fa-home"></i><span>Dashboard</span>
+      </a>
+      <a href="category.html?cat=Hospital" class="sidebar-link">
+        <i class="fas fa-hospital"></i><span>Hospital</span>
+      </a>
+      <a href="category.html?cat=IT+Companies" class="sidebar-link">
+        <i class="fas fa-microchip"></i><span>IT Companies</span>
+      </a>
+      <a href="category.html?cat=Law+%26+Courts" class="sidebar-link">
+        <i class="fas fa-gavel"></i><span>Law & Courts</span>
+      </a>
+      <a href="category.html?cat=Police" class="sidebar-link">
+        <i class="fas fa-shield-halved"></i><span>Police</span>
+      </a>
+      <a href="category.html?cat=Education" class="sidebar-link">
+        <i class="fas fa-graduation-cap"></i><span>Education</span>
+      </a>
+      <div class="sidebar-divider"></div>
+      <a href="admin.html" class="sidebar-link" id="adminLink" style="display:none">
+        <i class="fas fa-cog"></i><span>Admin Panel</span>
+      </a>
+      <a href="#" class="sidebar-link logout-link" id="logoutBtn">
+        <i class="fas fa-right-from-bracket"></i><span>Logout</span>
+      </a>
+    </nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="su-avatar" id="suAvatar"></div>
+      <div class="su-info">
+        <span class="su-name" id="suName">Loading...</span>
+        <span class="su-role" id="suRole">Member</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Topbar -->
+  <header class="app-topbar">
+    <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    <span class="topbar-title">Dashboard</span>
+    <div class="topbar-user" id="topbarUser"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="welcomeMsg">Welcome Back!</h1>
+        <p class="page-subtitle">Here's your professional network overview</p>
+      </div>
+      <div class="header-actions">
+        <div class="status-badge" id="statusBadge">
+          <i class="fas fa-circle"></i> <span id="statusText">Verified</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card glass-card">
+        <div class="stat-card-icon icon-blue"><i class="fas fa-users"></i></div>
+        <div class="stat-card-info">
+          <span class="stat-card-num" id="statTotal">0</span>
+          <span class="stat-card-label">Total Members</span>
+        </div>
+        <div class="stat-card-trend up"><i class="fas fa-arrow-trend-up"></i></div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-card-icon icon-red"><i class="fas fa-hospital"></i></div>
+        <div class="stat-card-info">
+          <span class="stat-card-num" id="statHospital">0</span>
+          <span class="stat-card-label">Hospital Members</span>
+        </div>
+        <div class="stat-card-trend up"><i class="fas fa-arrow-trend-up"></i></div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-card-icon icon-cyan"><i class="fas fa-laptop-code"></i></div>
+        <div class="stat-card-info">
+          <span class="stat-card-num" id="statIT">0</span>
+          <span class="stat-card-label">IT Professionals</span>
+        </div>
+        <div class="stat-card-trend up"><i class="fas fa-arrow-trend-up"></i></div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-card-icon icon-orange"><i class="fas fa-clock"></i></div>
+        <div class="stat-card-info">
+          <span class="stat-card-num" id="statPending">0</span>
+          <span class="stat-card-label">Pending Approvals</span>
+        </div>
+        <div class="stat-card-trend" id="pendingTrend"></div>
+      </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="dashboard-section">
+      <div class="section-row-header">
+        <h2 class="section-row-title">Professional Categories</h2>
+        <span class="section-row-sub">Browse by industry</span>
+      </div>
+      <div class="dashboard-cat-grid">
+        <a href="category.html?cat=Hospital" class="dash-cat-card glass-card cat-hospital">
+          <div class="dcc-icon"><i class="fas fa-hospital"></i></div>
+          <div class="dcc-info">
+            <h3>Hospital</h3>
+            <p>Healthcare Professionals</p>
+          </div>
+          <div class="dcc-count" id="catHospitalCount">0</div>
+          <i class="fas fa-arrow-right dcc-arrow"></i>
+        </a>
+        <a href="category.html?cat=IT+Companies" class="dash-cat-card glass-card cat-it">
+          <div class="dcc-icon"><i class="fas fa-microchip"></i></div>
+          <div class="dcc-info">
+            <h3>IT Companies</h3>
+            <p>Tech Professionals</p>
+          </div>
+          <div class="dcc-count" id="catITCount">0</div>
+          <i class="fas fa-arrow-right dcc-arrow"></i>
+        </a>
+        <a href="category.html?cat=Law+%26+Courts" class="dash-cat-card glass-card cat-law">
+          <div class="dcc-icon"><i class="fas fa-gavel"></i></div>
+          <div class="dcc-info">
+            <h3>Law & Courts</h3>
+            <p>Legal Professionals</p>
+          </div>
+          <div class="dcc-count" id="catLawCount">0</div>
+          <i class="fas fa-arrow-right dcc-arrow"></i>
+        </a>
+        <a href="category.html?cat=Police" class="dash-cat-card glass-card cat-police">
+          <div class="dcc-icon"><i class="fas fa-shield-halved"></i></div>
+          <div class="dcc-info">
+            <h3>Police</h3>
+            <p>Law Enforcement</p>
+          </div>
+          <div class="dcc-count" id="catPoliceCount">0</div>
+          <i class="fas fa-arrow-right dcc-arrow"></i>
+        </a>
+        <a href="category.html?cat=Education" class="dash-cat-card glass-card cat-edu">
+          <div class="dcc-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="dcc-info">
+            <h3>Education</h3>
+            <p>Academic Professionals</p>
+          </div>
+          <div class="dcc-count" id="catEduCount">0</div>
+          <i class="fas fa-arrow-right dcc-arrow"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- My Profile Card -->
+    <div class="dashboard-section">
+      <div class="section-row-header">
+        <h2 class="section-row-title">My Profile</h2>
+      </div>
+      <div class="profile-card glass-card" id="myProfileCard">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Recent Members -->
+    <div class="dashboard-section">
+      <div class="section-row-header">
+        <h2 class="section-row-title">Recent Members</h2>
+        <a href="category.html?cat=all" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="recent-members-grid" id="recentMembers">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
